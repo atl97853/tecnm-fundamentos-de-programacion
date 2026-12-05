@@ -21,19 +21,28 @@ def crear_lista_de_enteros() -> list[int]:
     """Solicita 10 números enteros y los devuelve en una lista en el orden de entrada."""
     return [solicitar_numero_entero() for _ in range(10)]
 
-def evaluar_parens_impares():
-    pass
+def contar_pares_e_impares(lista_numeros: list[int]) -> str:
+    """Devuelve un mensaje con la cantidad de números pares e impares."""
+    pares = 0
+    impares = 0
 
+    for numero in lista_numeros:
+        if numero % 2 == 0:
+            pares += 1 
+        else:
+            impares += 1
+            
+    return f"Números pares: {pares}. Números impares: {impares}."
 
 def main() -> None:
     # Entrada
     lista_numeros = crear_lista_de_enteros()
 
     # Proceso
-    # resultado = evaluar_pares_impares()
+    resultado = contar_pares_e_impares(lista_numeros)
 
     # Salida
-    # print(resultado)
+    print(resultado)
 
 if __name__ == "__main__":
     main()
