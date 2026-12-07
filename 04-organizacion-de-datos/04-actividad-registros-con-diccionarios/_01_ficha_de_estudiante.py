@@ -24,7 +24,6 @@ def pedir_numero(mensaje, tipo=float, minimo=None, maximo=None):
         return valor
 
 def main() -> None:
-    # Entrada y proceso
     print("\n=== FICHA DE ESTUDIANTE ===")
     estudiante = {
         "nombre": input("Nombre: ").strip(),
@@ -33,7 +32,6 @@ def main() -> None:
         "promedio": pedir_numero("Promedio (0-100): ", float, 0, 100),
     }
 
-    # Salida
     print("\n" + "=" * 32)
     print("        FICHA DE ESTUDIANTE")
     print("=" * 32)
