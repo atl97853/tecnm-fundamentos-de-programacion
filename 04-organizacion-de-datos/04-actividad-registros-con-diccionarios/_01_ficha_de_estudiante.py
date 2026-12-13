@@ -10,6 +10,10 @@ Descripción:
 
 import math
 
+type Estudiante = dict[str, str | int | float]
+
+ANCHO_TITULO = 36
+
 
 def solicitar_numero(mensaje: str, tipo=float, minimo=None, maximo=None) -> int | float:
     """Muestra mensaje y solicita al usuario un número, opcionalmente dentro de un rango."""
@@ -17,10 +21,11 @@ def solicitar_numero(mensaje: str, tipo=float, minimo=None, maximo=None) -> int 
         try:
             valor = tipo(input(mensaje))
         except ValueError:
-            print("Error: ingresa un número válido.")
+            descripcion = "entero" if tipo is int else "número"
+            print(f"Error: ingresa un {descripcion} válido.")
             continue
-        if not math.isfinite(valor):
-            print("Error: ingresa un valor válido.")
+        if isinstance(valor, float) and not math.isfinite(valor):
+            print("Error: ingresa un número válido.")
             continue
         if minimo is not None and valor < minimo:
             print(f"Error: el valor debe ser mayor o igual a {minimo}.")
@@ -39,12 +44,13 @@ def solicitar_texto(mensaje: str) -> str:
             return valor
         print("Error: este campo no puede estar vacío.")
 
+
 def imprimir_titulo(titulo: str) -> None:
     """Imprime un título centrado entre líneas de '='."""
-    print(f" {titulo} ".center(36, "="))
+    print(f" {titulo} ".center(ANCHO_TITULO, "="))
 
 
-def solicitar_datos_estudiante() -> dict[str, str | int | float]:
+def solicitar_datos_estudiante() -> Estudiante:
     """Solicita los datos de un estudiante y los devuelve en un diccionario."""
     imprimir_titulo("Registro de estudiante")
     return {
@@ -55,7 +61,7 @@ def solicitar_datos_estudiante() -> dict[str, str | int | float]:
     }
 
 
-def mostrar_datos_estudiante(estudiante: dict[str, str | int | float]) -> None:
+def mostrar_datos_estudiante(estudiante: Estudiante) -> None:
     """Muestra en pantalla la ficha de un estudiante."""
     print()
     imprimir_titulo("Ficha de estudiante")
@@ -64,7 +70,8 @@ def mostrar_datos_estudiante(estudiante: dict[str, str | int | float]) -> None:
 
 
 def main() -> None:
-    # Entrada y proceso:
+    """Solicita los datos de un estudiante y muestra su ficha."""
+    # Entrada y proceso
     datos = solicitar_datos_estudiante()
 
     # Salida
