@@ -18,45 +18,39 @@ Descripción:
 import calendar
 import re
 from datetime import date, timedelta
+from unicodedata import normalize
+
+
+def _parsear_fecha(fecha_str: str) -> date:
+    """Valida el formato exacto YYYY-MM-DD y la fecha del calendario."""
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", fecha_str):
+        raise ValueError("La fecha debe tener el formato YYYY-MM-DD.")
+
+    try:
+        return date.fromisoformat(fecha_str)
+    except ValueError as error:
+        raise ValueError("La fecha indicada no existe.") from error
 
 
 def fecha_semana_despues(fecha_str: str) -> str:
-    """Calcula la fecha correspondiente a una semana después.
-
-    Args:
-        fecha_str: Fecha inicial en formato YYYY-MM-DD.
-
-    Returns:
-        Fecha siete días después en formato YYYY-MM-DD.
+    """Devuelve la fecha siete días después de la indicada.
 
     Raises:
-        ValueError: Si la fecha proporcionada no es válida.
-        OverflowError: Si el resultado excede la fecha máxima admitida.
+        ValueError: Si la fecha no es válida o no cumple el formato YYYY-MM-DD.
+        OverflowError: Si el resultado supera el año 9999.
     """
-    fecha = date.fromisoformat(fecha_str)
-    nueva_fecha = fecha + timedelta(weeks=1)
-
-    return nueva_fecha.isoformat()
+    fecha = _parsear_fecha(fecha_str)
+    return (fecha + timedelta(weeks=1)).isoformat()
 
 
 def fecha_mes_antes(fecha_str: str) -> str:
-    """Calcula la fecha correspondiente a un mes antes.
-
-    Si el día original no existe en el mes anterior, utiliza el último
-    día disponible de dicho mes, considerando los años bisiestos.
-
-    Args:
-        fecha_str: Fecha inicial en formato YYYY-MM-DD.
-
-    Returns:
-        Fecha de un mes antes en formato YYYY-MM-DD.
+    """Devuelve el mismo día del mes anterior o su último día si no existe.
 
     Raises:
-        ValueError: Si la fecha proporcionada no es válida o el resultado
-            es anterior a la fecha mínima admitida.
+        ValueError: Si la fecha es inválida, no cumple el formato YYYY-MM-DD
+            o el resultado es anterior al año 1.
     """
-    fecha = date.fromisoformat(fecha_str)
-
+    fecha = _parsear_fecha(fecha_str)
     año = fecha.year
     mes = fecha.month - 1
 
@@ -64,24 +58,18 @@ def fecha_mes_antes(fecha_str: str) -> str:
         mes = 12
         año -= 1
 
+    if año == 0:
+        raise ValueError("El mes anterior queda fuera del intervalo admitido.")
+
     ultimo_dia = calendar.monthrange(año, mes)[1]
     dia = min(fecha.day, ultimo_dia)
-
     return date(año, mes, dia).isoformat()
 
 
 def comparar_cadenas(cad1: str, cad2: str) -> tuple[bool, bool, bool]:
-    """Compara la longitud y la igualdad de dos cadenas de texto.
+    """Indica si coinciden en longitud, exactamente y al ignorar mayúsculas.
 
-    Args:
-        cad1: Primera cadena de texto.
-        cad2: Segunda cadena de texto.
-
-    Returns:
-        Tupla de tres valores booleanos que indican, respectivamente,
-        si las cadenas tienen la misma longitud, si son idénticas y
-        si son iguales al ignorar las diferencias entre mayúsculas
-        y minúsculas.
+    Las tres comparaciones conservan los espacios y la puntuación originales.
     """
     misma_longitud = len(cad1) == len(cad2)
     son_iguales = cad1 == cad2
@@ -91,23 +79,21 @@ def comparar_cadenas(cad1: str, cad2: str) -> tuple[bool, bool, bool]:
 
 
 def contar_palabra(texto: str, palabra: str) -> int:
-    """Cuenta las apariciones de una palabra completa en un texto.
+    """Cuenta palabras completas sin distinguir mayúsculas y minúsculas.
 
-    Ignora las diferencias entre mayúsculas y minúsculas y excluye
-    las coincidencias parciales dentro de otras palabras.
-
-    Args:
-        texto: Texto en el que se realizará la búsqueda.
-        palabra: Palabra que se desea contar.
-
-    Returns:
-        Número de apariciones de la palabra en el texto.
+    Una palabra es una secuencia de caracteres alfanuméricos o guiones bajos.
+    Los acentos se conservan. Una búsqueda vacía o de varias palabras da cero.
     """
-    palabras = re.findall(r"\w+", texto.casefold())
+    texto = normalize("NFC", texto).casefold()
+    palabra = normalize("NFC", palabra).casefold()
 
-    return palabras.count(palabra.casefold())
+    return sum(
+        1
+        for coincidencia in re.finditer(r"\w+", texto)
+        if coincidencia.group() == palabra
+    )
 
 
 def nombre_mayusculas(nombre: str) -> str:
-    """Convierte un nombre completo a mayúsculas."""
+    """Convierte el nombre completo a mayúsculas y conserva los espacios."""
     return nombre.upper()
