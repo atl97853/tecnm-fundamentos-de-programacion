@@ -39,8 +39,35 @@ def fecha_semana_despues(fecha_str: str) -> str:
     return nueva_fecha.isoformat()
 
 
-def fecha_mes_antes(fecha_str):
-    pass
+def fecha_mes_antes(fecha_str: str) -> str:
+    """Calcula la fecha correspondiente a un mes antes.
+
+    Si el día original no existe en el mes anterior, utiliza el último
+    día disponible de dicho mes, considerando los años bisiestos.
+
+    Args:
+        fecha_str: Fecha inicial en formato YYYY-MM-DD.
+
+    Returns:
+        Fecha de un mes antes en formato YYYY-MM-DD.
+
+    Raises:
+        ValueError: Si la fecha proporcionada no es válida o el resultado
+            es anterior a la fecha mínima admitida.
+    """
+    fecha = date.fromisoformat(fecha_str)
+
+    año = fecha.year
+    mes = fecha.month - 1
+
+    if mes == 0:
+        mes = 12
+        año -= 1
+
+    ultimo_dia = calendar.monthrange(año, mes)[1]
+    dia = min(fecha.day, ultimo_dia)
+
+    return date(año, mes, dia).isoformat()
 
 
 def comparar_cadenas(cad1, cad2):
