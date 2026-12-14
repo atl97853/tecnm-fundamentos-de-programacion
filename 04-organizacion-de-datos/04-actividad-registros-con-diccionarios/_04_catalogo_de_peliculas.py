@@ -14,11 +14,11 @@ Descripción:
 
 
 PELICULAS = [
-    {"titulo": "Inception",      "director": "Christopher Nolan", "anio": 2010, "genero": "Ciencia ficción", "duracion": 148},
-    {"titulo": "Parasite",       "director": "Bong Joon-ho",      "anio": 2019, "genero": "Drama",           "duracion": 132},
-    {"titulo": "Arrival",        "director": "Denis Villeneuve",  "anio": 2016, "genero": "Ciencia ficción", "duracion": 116},
-    {"titulo": "Whiplash",       "director": "Damien Chazelle",   "anio": 2014, "genero": "Drama",           "duracion": 106},
-    {"titulo": "Dune: Part Two", "director": "Denis Villeneuve",  "anio": 2024, "genero": "Ciencia ficción", "duracion": 166},
+    {"titulo": "Inception",      "director": "Christopher Nolan", "año": 2010, "genero": "Ciencia ficción", "duracion": 148},
+    {"titulo": "Parasite",       "director": "Bong Joon-ho",      "año": 2019, "genero": "Drama",           "duracion": 132},
+    {"titulo": "Arrival",        "director": "Denis Villeneuve",  "año": 2016, "genero": "Ciencia ficción", "duracion": 116},
+    {"titulo": "Whiplash",       "director": "Damien Chazelle",   "año": 2014, "genero": "Drama",           "duracion": 106},
+    {"titulo": "Dune: Part Two", "director": "Denis Villeneuve",  "año": 2024, "genero": "Ciencia ficción", "duracion": 166},
 ]
 
 
@@ -27,9 +27,9 @@ def filtrar_por_genero(catalogo, genero):
     return [p for p in catalogo if p["genero"].lower() == genero]
 
 
-def filtrar_por_anio(catalogo, anio):
+def filtrar_por_año(catalogo, año):
     """Películas estrenadas después del año indicado."""
-    return [p for p in catalogo if p["anio"] > anio]
+    return [p for p in catalogo if p["año"] > año]
 
 
 def ordenar_por_duracion(catalogo, descendente=False):
@@ -47,7 +47,7 @@ def mostrar_peliculas(lista):
         print("  Sin resultados.")
         return
     for p in lista:
-        print(f"  {p['titulo']:<24} | {p['director']:<24} | {p['anio']} | "
+        print(f"  {p['titulo']:<24} | {p['director']:<24} | {p['año']} | "
               f"{p['genero']:<16} | {p['duracion']} min")    
 
 
@@ -60,7 +60,7 @@ def main() -> None:
     mostrar_peliculas(filtrar_por_genero(PELICULAS, "Ciencia ficción"))
 
     print("\nPelículas después de 2005:")
-    mostrar_peliculas(filtrar_por_anio(PELICULAS, 2005))
+    mostrar_peliculas(filtrar_por_año(PELICULAS, 2005))
 
     print("\nOrdenadas por duración (ascendente):")
     mostrar_peliculas(ordenar_por_duracion(PELICULAS))
