@@ -90,9 +90,24 @@ def comparar_cadenas(cad1: str, cad2: str) -> tuple[bool, bool, bool]:
     return misma_longitud, son_iguales, iguales_sin_mayusculas
 
 
-def contar_palabra(texto, palabra):
-    pass
+def contar_palabra(texto: str, palabra: str) -> int:
+    """Cuenta las apariciones de una palabra completa en un texto.
+
+    Ignora las diferencias entre mayúsculas y minúsculas y excluye
+    las coincidencias parciales dentro de otras palabras.
+
+    Args:
+        texto: Texto en el que se realizará la búsqueda.
+        palabra: Palabra que se desea contar.
+
+    Returns:
+        Número de apariciones de la palabra en el texto.
+    """
+    palabras = re.findall(r"\w+", texto.casefold())
+
+    return palabras.count(palabra.casefold())
 
 
-def nombre_mayusculas(nombre):
-    pass
+def nombre_mayusculas(nombre: str) -> str:
+    """Convierte un nombre completo a mayúsculas."""
+    return nombre.upper()
