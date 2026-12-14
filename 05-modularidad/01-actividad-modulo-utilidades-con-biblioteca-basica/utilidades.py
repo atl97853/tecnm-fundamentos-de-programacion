@@ -70,8 +70,24 @@ def fecha_mes_antes(fecha_str: str) -> str:
     return date(año, mes, dia).isoformat()
 
 
-def comparar_cadenas(cad1, cad2):
-    pass
+def comparar_cadenas(cad1: str, cad2: str) -> tuple[bool, bool, bool]:
+    """Compara la longitud y la igualdad de dos cadenas de texto.
+
+    Args:
+        cad1: Primera cadena de texto.
+        cad2: Segunda cadena de texto.
+
+    Returns:
+        Tupla de tres valores booleanos que indican, respectivamente,
+        si las cadenas tienen la misma longitud, si son idénticas y
+        si son iguales al ignorar las diferencias entre mayúsculas
+        y minúsculas.
+    """
+    misma_longitud = len(cad1) == len(cad2)
+    son_iguales = cad1 == cad2
+    iguales_sin_mayusculas = cad1.casefold() == cad2.casefold()
+
+    return misma_longitud, son_iguales, iguales_sin_mayusculas
 
 
 def contar_palabra(texto, palabra):
