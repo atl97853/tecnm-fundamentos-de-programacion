@@ -1,18 +1,26 @@
 """
 Módulo: Utilidades de fechas y cadenas de texto
+
 Autor: Atl
 Fecha: Diciembre, 2026
-Descripción:
-    Proporciona un conjunto de funciones reutilizables para la
-    manipulación de fechas y cadenas de texto mediante el uso de
-    la biblioteca estándar de Python.
 
-    Las operaciones disponibles incluyen:
-        - Calcular la fecha correspondiente a una semana después.
-        - Calcular la fecha correspondiente a un mes antes.
-        - Comparar la longitud y la igualdad de dos cadenas.
-        - Contar las apariciones de una palabra en un texto.
-        - Convertir un nombre completo a mayúsculas.
+Descripción:
+    Proporciona funciones reutilizables para realizar operaciones
+    con fechas y cadenas de texto mediante la biblioteca estándar
+    de Python.
+
+    Funcionalidades:
+        - Validar fechas en formato YYYY-MM-DD.
+        - Calcular fechas posteriores y anteriores, considerando
+          la duración de los meses y los años bisiestos.
+        - Comparar la longitud y la igualdad de dos cadenas, con
+          y sin distinción entre mayúsculas y minúsculas.
+        - Contar las apariciones de palabras completas en un texto.
+        - Convertir nombres completos a mayúsculas.
+
+    Las funciones son independientes de la interfaz de usuario y
+    no realizan operaciones de entrada ni salida, lo que facilita
+    su reutilización y la ejecución de pruebas unitarias.
 """
 
 import calendar
